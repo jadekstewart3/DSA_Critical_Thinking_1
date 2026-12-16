@@ -19,4 +19,14 @@ public class Bag<T> {
     }
     return false;
   }
+
+  public int count(T target_item){
+    int counter = 0;
+    for(T item : items){
+      if(item.equals(target_item)){
+        counter++;
+      }
+    }
+    return counter;
+  }
 }
