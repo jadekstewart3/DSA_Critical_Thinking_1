@@ -7,5 +7,8 @@ public class Bag<T> {
     items.add(item);
   }
 
+  public void remove(T item){
+    items.remove(item);
+  }
   
 }
