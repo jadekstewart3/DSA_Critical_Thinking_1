@@ -11,4 +11,12 @@ public class Bag<T> {
     items.remove(item);
   }
   
+  public boolean contains(T target_item){
+    for(T item : items) {
+      if(item.equals(target_item)){
+        return true;
+      }
+    }
+    return false;
+  }
 }
