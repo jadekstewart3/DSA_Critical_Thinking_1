@@ -14,9 +14,9 @@ public class Bag<T> {
   }
   
   //returns true if the item exists
-  public boolean contains(T target_item){
+  public boolean contains(T targetItem){
     for(T item : items) {
-      if(item.equals(target_item)){
+      if(item.equals(targetItem)){
         return true;
       }
     }
@@ -24,10 +24,10 @@ public class Bag<T> {
   }
 
   //returns the number of occurrences of the item, or 0 if none exist
-  public int count(T target_item){
+  public int count(T targetItem){
     int counter = 0;
     for(T item : items){
-      if(item.equals(target_item)){
+      if(item.equals(targetItem)){
         counter++;
       }
     }
