@@ -34,6 +34,11 @@ public class Bag<T> {
     return counter;
   }
 
+  //returns the total number of elements in the bag including duplicates
+  public int size(){
+    return items.size();
+  }
+
   //returns bag contents as a string
   @Override
   public String toString(){
