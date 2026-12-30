@@ -42,6 +42,9 @@ public class Bag<T> {
 
   // merges elements of the otherBag into the current bag
   public void merge(Bag<T> otherBag){
+    if(otherBag == null) {
+      return;
+    }
     for (T item : new ArrayList<>(otherBag.items)) {
       add(item);
     }
