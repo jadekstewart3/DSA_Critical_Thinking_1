@@ -2,6 +2,7 @@ import java.util.ArrayList;
 
 public class Bag<T> {
   private ArrayList<T> items  = new ArrayList<>();
+  private ArrayList<T> otherBag = new ArrayList<>();
 
   // add an item to the bag
   public void add(T item){
@@ -37,6 +38,13 @@ public class Bag<T> {
   //returns the total number of elements in the bag including duplicates
   public int size(){
     return items.size();
+  }
+
+  // merges elements of the otherBag into the current bag
+  public void merge(Bag<T> otherBag){
+    for (T item : otherBag.items){
+      add(item);
+    }
   }
 
   //returns bag contents as a string
