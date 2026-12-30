@@ -27,7 +27,7 @@ public class Bag<T> {
   //returns the number of occurrences of the item, or 0 if none exist
   public int count(T targetItem){
     int counter = 0;
-    for(T item : items){
+    for(T item : items) {
       if(item.equals(targetItem)){
         counter++;
       }
@@ -42,11 +42,22 @@ public class Bag<T> {
 
   // merges elements of the otherBag into the current bag
   public void merge(Bag<T> otherBag){
-    for (T item : otherBag.items){
+    for (T item : otherBag.items) {
       add(item);
     }
   }
 
+  //return a new bag that contains only the distinct elements from the current bag
+  public Bag<T> distinct(){
+    Bag<T> distinctBag = new Bag<>();
+    for (T item : items) {
+      if(!distinctBag.contains(item)) {
+        distinctBag.add(item);
+      }
+    }
+    return distinctBag;
+  }
+  
   //returns bag contents as a string
   @Override
   public String toString(){
