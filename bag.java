@@ -2,7 +2,6 @@ import java.util.ArrayList;
 
 public class Bag<T> {
   private ArrayList<T> items  = new ArrayList<>();
-  private ArrayList<T> otherBag = new ArrayList<>();
 
   // add an item to the bag
   public void add(T item){

@@ -2,6 +2,7 @@ class BagDemo{
   
   public static void main(String[] args){
     Bag<String> bag = new Bag<>();
+    Bag<String> otherBag = new Bag<>();
 
     //add elements to bag
     bag.add("apple");
@@ -13,46 +14,47 @@ class BagDemo{
     bag.add("pear");
     bag.add("cherry");
 
+    //add elements to otherBag
+    otherBag.add("paper towels");
+    otherBag.add("paper towels");
+    otherBag.add("sponge");
+    otherBag.add("dish soap");
+    otherBag.add("toilet paper");
+    otherBag.add("toilet paper");
+    otherBag.add("toilet paper");
+    otherBag.add("dish towel");
+    otherBag.add("shampoo");
+    otherBag.add("conditioner");
+    otherBag.add("apple");
+
     //print the bag contents
     System.out.println("Bag contents:");
     System.out.println(bag);
+    
+
+    //print the otherBag contents
+    System.out.println("Other Bag contents:");
+    System.out.println(otherBag);
     System.out.println("------------------------------");
     
-    // test contains for a few elements
-    System.out.println("Contains apple? " + bag.contains("apple"));
-    System.out.println("Contains grape? " + bag.contains("grape"));
-    System.out.println("Contains pineapple? " + bag.contains("pineapple"));
-    System.out.println("Contains rambutan? " + bag.contains("rambutan"));
+    // print the size of both bags using the size method
+    System.out.println("Original Bag size:");
+    System.out.println(bag.size());
+
+    System.out.println("Other Bag size:");
+    System.out.println(otherBag.size());
     System.out.println("------------------------------");
 
-    //test count for a few elements
-    System.out.println("Count of apple: " + bag.count("apple"));
-    System.out.println("Count of cherry: " + bag.count("cherry"));
-    System.out.println("Count of pineapple: " + bag.count("pineapple"));
-    System.out.println("Count of grape: " + bag.count("grape"));
-    System.out.println("------------------------------");
-
-    //remove a pear
-    bag.remove("pear");
-    
-    //print bag contents
-    System.out.println("Bag contents: ");
+    //merge two bags together using merge()
+    bag.merge(otherBag);
+    System.out.println("Merged bags:");
     System.out.println(bag);
-
-    //check for pear presence
-    System.out.println("Contains pear? " + bag.contains("pear"));
-    System.out.println("Count of pear: " + bag.count("pear"));
     System.out.println("------------------------------");
 
-    //remove apple
-    bag.remove("apple");
-    
-    // print bag contents again
-    System.out.println("Bag contents: ");
-    System.out.println(bag);
-
-    //only on occurence of apple was removed
-    System.out.println("Contains apple? " + bag.contains("apple"));
-    System.out.println("Count of apple: " + bag.count("apple"));
+    //create a new bag containing only the distinct elements using distint()
+    Bag<String> distinctBag = bag.distinct();
+    System.out.println("Distinct bag:");
+    System.out.println(distinctBag);
+    System.out.println("Distinct size: " + distinctBag.size());
   }
 }
