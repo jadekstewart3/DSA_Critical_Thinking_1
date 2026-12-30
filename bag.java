@@ -42,7 +42,7 @@ public class Bag<T> {
 
   // merges elements of the otherBag into the current bag
   public void merge(Bag<T> otherBag){
-    for (T item : otherBag.items) {
+    for (T item : new ArrayList<>(otherBag.items)) {
       add(item);
     }
   }
@@ -57,7 +57,7 @@ public class Bag<T> {
     }
     return distinctBag;
   }
-  
+
   //returns bag contents as a string
   @Override
   public String toString(){
